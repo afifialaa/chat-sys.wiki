@@ -8,7 +8,7 @@
 | PUT           | /application/:token  |updates application|
 
 
-# **/application**
+## **/application**
 
 * **URL**
 
