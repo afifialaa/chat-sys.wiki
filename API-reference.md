@@ -96,7 +96,9 @@
 *  **Error Response**
     * status code: 500
         ```json
-        {"error: "application not found"}
+        {
+            "error: "application not found"
+        }
         ```
     * status code: 500
         ```json
@@ -142,7 +144,7 @@
   
 
 *  **Error Response**
-    * status code: 500
+    * status code: 404
         ```json
         { 
             "error": "application not found"
@@ -205,4 +207,257 @@
         ```json
         {}
         ```
+
+
+
+# Chat routes
+
+| Method        | URL                  | description            |
+| ------------- | -------------        |-------------           |
+| POST          | /application/:token/chat  |creates a new chat  |
+| GET           | /application/:token/chat/:chat_number  |returns a chat|
+| DELETE        | /application/:token/chat/:chat_number  |deletes chat|
+| GET           | /application/:token/chat  |returns chats of an application|
+
+
+## **/application/:token/chat**
+
+* **URL**
+
+    /application/:token/chat
+
+* **Description**
+
+    Creates a new chat in an application
+
+* **Method**
+
+    POST
+
+* **Headers**
+
+    `Content-Type: application/x-www-form-urlencoded`
+
+* **Request Params**
+
+    1. token: string
+
+
+*  **cURL command**
+    ```curl
+    curl -X POST http://localhost:3001/api/v1/application/6e5d6a2933fcb31c23de/chat
+    ```
+
+*  **Success Response**
+    * status code: 201
+    ```json
+    {
+        "number": 1
+    }
+    ```
+*  **Error Response**
+    * status code: 404
+        ```json
+        {
+            "error": "application not found"
+        }
+        ```
+    * status code: 500
+        ```json
+        {}
+        ```
+        
+        
+## **/application/:token/chat/:chat_number**
+
+* **URL**
+
+    /application/:token/chat
+
+* **Description**
+
+    Returns a chat
+
+* **Method**
+
+    GET
+
+* **Headers**
+
+    `Content-Type: application/x-www-form-urlencoded`
+
+* **Request Params**
+
+    1. token: string
+    2. chat_number: integer
+
+
+*  **cURL command**
+    ```curl
+    curl http://localhost:3001/api/v1/application/6e5d6a2933fcb31c23de/chat/1
+    ```
+
+*  **Success Response**
+    * status code: 200
+    ```json
+    {
+        "number": 1,
+        "messages_count": 0,
+        "created_at": "2022-06-09T11:31:42.682Z",
+        "updated_at": "2022-06-09T11:31:42.682Z",
+        "application_id": 8
+    }
+    ```
+*  **Error Response**
+    * status code: 404
+        ```json
+        {
+            "error": "application not found"
+        }
+        ```
+        ```json
+        {
+            "error": "chat not found"
+        }
+        ```
+    * status code: 500
+        ```json
+        {}
+        ```
+
+## **/application/:token/chat/:chat_number**
+
+* **URL**
+
+    /application/:token/chat
+
+* **Description**
+
+    Deletes a chat
+
+* **Method**
+
+    DELETE
+
+* **Headers**
+
+    `Content-Type: application/x-www-form-urlencoded`
+
+* **Request Params**
+
+    1. token: string
+    2. chat_number: integer
+
+
+*  **cURL command**
+    ```curl
+    curl -X DELETE http://localhost:3001/api/v1/application/6e5d6a2933fcb31c23de/chat/1
+    ```
+
+*  **Success Response**
+    * status code: 200
+    ```json
+    {}
+    ```
+*  **Error Response**
+    * status code: 404
+        ```json
+        {
+            "error": "application not found"
+        }
+        ```
+        ```json
+        {
+            "error": "chat not found"
+        }
+        ```
+    * status code: 500
+        ```json
+        {}
+        ```
+        
+        
+        
+        
+## **/application/:token/chat**
+
+* **URL**
+
+    /application/:token/chat
+
+* **Description**
+
+    Returns chats of an application
+
+* **Method**
+
+    GET
+
+* **Headers**
+
+    `Content-Type: application/x-www-form-urlencoded`
+
+* **Request Params**
+
+    1. token: string
+    2. chat_number: integer
+
+
+*  **cURL command**
+    ```curl
+    curl -X DELETE http://localhost:3001/api/v1/application/6e5d6a2933fcb31c23de/chat
+    ```
+
+*  **Success Response**
+    * status code: 200
+    ```json
+    {
+        {
+            "id": 1,
+            "number": 1,
+            "messages_count": 0,
+            "created_at": "2022-06-09T11:47:26.201Z",
+            "updated_at": "2022-06-09T11:47:26.201Z",
+            "application_id": 1
+        },
+        {
+            "id": 2,
+            "number": 2,
+            "messages_count": 10,
+            "created_at": "2022-06-09T11:47:26.879Z",
+            "updated_at": "2022-06-09T11:47:26.879Z",
+            "application_id": 1
+        },
+        {
+            "id": 3,
+            "number": 3,
+            "messages_count": 20,
+            "created_at": "2022-06-09T11:47:27.522Z",
+            "updated_at": "2022-06-09T11:47:27.522Z",
+            "application_id": 1
+        }
+    
+    }
+    ```
+*  **Error Response**
+    * status code: 404
+        ```json
+        {
+            "error": "application not found"
+        }
+        ```
+        ```json
+        {
+            "error": "chat not found"
+        }
+        ```
+    * status code: 500
+        ```json
+        {}
+        ```
+        
+        
+
+
+   
    
