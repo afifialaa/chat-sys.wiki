@@ -9,6 +9,7 @@
 * [Add an endpoint for searching through messages of a specific chat](#add-an-endpoint-for-searching-through-messages-of-a-specific-chat).
 * [The applications table should contain a column called chats_count](#the-applications-table-should-contain-a-column-called-chats_count).
 * [The chats table should contain a column called messages_count](#The-chats-table-should-contain-a-column-called-messages_count)
+* [Handle race condition](#handle-race-condition)
 
 
 # Approach
@@ -161,4 +162,14 @@ Counter Cache feature allows storing the counter and updating it every time an a
 # /app/models/chat.eb
 
 belongs_to :chat, counter_cache: true
+```
+
+***
+
+#### Handle race condition
+Implemented pessimistic locking using the ActiveRecord **lock!** query method.
+```ruby
+# /app/controllers/api/v1/messages_controller.rb
+
+@application.lock!.destroy
 ```
