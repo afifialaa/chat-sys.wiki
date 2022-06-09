@@ -15,19 +15,19 @@
 | Method        | URL                  | description            |
 | ------------- | -------------        |-------------           |
 | POST          | /application/:token/chat  |[creates a new chat](#create-a-new-chat)  |
-| GET           | /application/:token/chat/:chat_number  |[returns a chat]|
-| DELETE        | /application/:token/chat/:chat_number  |deletes chat|
-| GET           | /application/:token/chat  |returns chats of an application|
+| GET           | /application/:token/chat/:chat_number  |[returns a chat](#return-a-chat)|
+| DELETE        | /application/:token/chat/:chat_number  |[deletes a chat](#delete-a-chat)|
+| GET           | /application/:token/chats  |[returns chats of an application](#return-chats-of-an-application)|
 
 ## Message endpoints
 | Method        | URL                  | description            |
 | ------------- | -------------        |-------------           |
-| POST          | /application/:token/chat/:chat_number/message  |creates a new message  |
-| GET           | /application/:token/chat/:chat_number/message  |returns a messages of a chat|
-| GET           | /application/:token/chat/:chat_number/message/:message_number  |returns a messages of a chat|
-| DELETE        | /application/:token/chat/:chat_number/message/:message_number  |deletes chat|
-| PUT           | /application/:token/chat/:chat_number/message/:message_number  |update a message|
-| GET           | /application/:token/chat/:chat_number/message/search/:query  |searches messages of a chat|
+| POST          | /application/:token/chat/:chat_number/message  |[creates a new message](#create-a-new-message)  |
+| GET           | /application/:token/chat/:chat_number/messages  |[returns messages of a chat](#return-messages-of-a-chat)|
+| GET           | /application/:token/chat/:chat_number/message/:message_number  |[returns a messages of a chat](#return-a-message)|
+| DELETE        | /application/:token/chat/:chat_number/message/:message_number  |[deletes a message](#delete-a-message)|
+| PUT           | /application/:token/chat/:chat_number/message/:message_number  |[updates a message](#update-a-message)|
+| GET           | /application/:token/chat/:chat_number/message/search/:query  |[searches messages of a chat](#search-a-message)|
 
 
 
@@ -235,7 +235,7 @@
 
 
 
-## **/application/:token/chat**
+## Create a new chat
 
 * **URL**
 
@@ -283,7 +283,7 @@
         ```
         
         
-## **/application/:token/chat/:chat_number**
+## Return a chat
 
 * **URL**
 
@@ -340,7 +340,7 @@
         {}
         ```
 
-## **/application/:token/chat/:chat_number**
+## Delete a chat
 
 * **URL**
 
@@ -394,7 +394,7 @@
         
         
         
-## **/application/:token/chat**
+## Return chats of an application
 
 * **URL**
 
@@ -476,7 +476,7 @@
 
 
 
-## **/application/:token/chat/:chat_number/message**
+## Create a new message
 
 * **URL**
 
@@ -530,7 +530,7 @@
         ```
         
         
-## **/application/:token/chat/:chat_number/message**
+## Return messages of a chat
 
 * **URL**
 
@@ -556,7 +556,7 @@
 
 *  **cURL command**
     ```curl
-    curl http://localhost:3001/api/v1/application/6e5d6a2933fcb31c23de/chat/1/message
+    curl http://localhost:3001/api/v1/application/6e5d6a2933fcb31c23de/chat/1/messages
     ```
 
 *  **Success Response**
@@ -583,7 +583,7 @@
         {}
         ```
 
-## **/application/:token/chat/:chat_number/message/:message_number**
+## Return a message
 
 * **URL**
 
@@ -638,7 +638,7 @@
         
         
         
-## **/application/:token/chat/:chat_number/message/:message_number**
+## Delete a message
 
 * **URL**
 
@@ -690,7 +690,7 @@
         {}
         ```
         
-## **/application/:token/chat/:chat_number/message/:message_number**
+## Update a message
 
 * **URL**
 
@@ -698,7 +698,7 @@
 
 * **Description**
 
-    Delets a message
+    Updates a message
 
 * **Method**
 
@@ -743,7 +743,7 @@
         ```
         
         
-## **/application/:token/chat/:chat_number/message/:message_number/search/:query**
+## Search a message
 
 * **URL**
 
