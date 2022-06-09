@@ -35,6 +35,11 @@
 | chat_id          |   bigint | mul |
 
 
+# ERD
+
+<img width="932" alt="Screen Shot 2022-06-09 at 2 50 06 PM" src="https://user-images.githubusercontent.com/36817080/172851460-7300f08a-233f-4e65-b95e-f1e2aaba4f15.png">
+
+
 
  
 
